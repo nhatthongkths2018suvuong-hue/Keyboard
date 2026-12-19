@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.lite.banphim'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.lite.banphim"
+        // minSdk thấp để cài được cả máy đời cũ (vd. Galaxy Tab 10.1 P7500 chạy Android 4.0).
+        // Nếu Gradle báo lỗi minSdk < 21, đổi thành 21.
+        minSdk 14
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    // Khóa ký cố định nằm trong repo để các bản build sau cài đè lên bản trước được.
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug
+            minifyEnabled false
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
